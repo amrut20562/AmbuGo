@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ambugo-backend
+    runtime: python
+    plan: free
+    rootDir: AmbuGoBackend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ORS_API_KEY
+        sync: false
+      - key: FIREBASE_DATABASE_URL
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
